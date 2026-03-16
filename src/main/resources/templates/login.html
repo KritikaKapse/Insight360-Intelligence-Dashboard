@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: layout(~{::section})}">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}">Login - Insight360</title>
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+<body>
+
+<section th:fragment="section">
+
+    <div class="container">
+
+        <div th:if="${error}" class="error-message" style="background: #ffdbdb; color: #d8000c; padding: 10px; border-radius: 5px; margin-bottom: 15px; text-align: center; border: 1px solid #d8000c;">
+            <i class='bx bx-error-circle' style="margin-right: 8px;"></i>
+            <span th:text="${error}">Invalid username or password</span>
+        </div>
+
+        <div class="form-box login">
+            <form th:action="@{/LoginValidate}" method="post">
+                <h1>Login</h1>
+                <div class="input-box">
+                    <select name="userRole" required>
+                        <option value="" disabled selected>Select Role</option>
+                        <option value="Administrator">Administrator</option>
+                        <option value="Manager">Manager</option>
+                        <option value="Employee">Employee</option>
+                        <option value="Client">Client</option>
+                    </select>
+                </div>
+                <div class="input-box">
+                    <input type="text" placeholder="Username" name="loginName" required>
+                    <i class='bx bxs-user'></i>
+                </div>
+                <div class="input-box">
+                    <input type="password" placeholder="Password" name="password" required>
+                    <i class='bx bxs-lock-alt'></i>
+                </div>
+                <div class="forgot-link">
+                    <a href="#">Forgot password?</a>
+                </div>
+                
+                <button type="submit" class="btn">Login</button>
+                <p>or login with social platforms</p>
+                <div class="social-icons">
+                    <a href="https://www.google.co.in/"><i class='bx bxl-google'></i></a>
+                    <a href="https://www.facebook.com"><i class='bx bxl-facebook'></i></a>
+                    <a href="https://www.github.com"><i class='bx bxl-github'></i></a>
+                    <a href="https://www.linkedin.com"><i class='bx bxl-linkedin'></i></a>
+                </div>
+            </form>
+        </div>
+
+        <div class="form-box register">
+            <form th:action="@{/RegisterServlet}" method="post">
+                <h1>Registration</h1>
+                <div class="input-box">
+                    <select name="userRole" required>
+                        <option value="" disabled selected>Select Role</option>
+                        <option value="Administrator">Administrator</option>
+                        <option value="Manager">Manager</option>
+                        <option value="Employee">Employee</option>
+                        <option value="Client">Client</option>
+                    </select>
+                </div>
+                <div class="input-box">
+                    <input type="text" name="username" placeholder="Username" required>
+                    <i class='bx bxs-user'></i>
+                </div>
+                <div class="input-box">
+                    <input type="email" name="email" placeholder="Email" required>
+                    <i class='bx bxs-envelope'></i>
+                </div>
+                <div class="input-box">
+                    <input type="password" name="password" placeholder="Password" required>
+                    <i class='bx bxs-lock-alt'></i>
+                </div>
+                <button type="submit" class="btn">Register</button>
+                <p>or register with social platforms</p>
+                <div class="social-icons">
+                    <a href="#"><i class='bx bxl-google'></i></a>
+                    <a href="#"><i class='bx bxl-facebook'></i></a>
+                    <a href="#"><i class='bx bxl-github'></i></a>
+                    <a href="#"><i class='bx bxl-linkedin'></i></a>
+                </div>
+            </form>
+        </div>
+
+        <div class="toggle-box">
+            <div class="toggle-panel toggle-left">
+                <h1 class="edutrack">Insight360</h1>
+                <h1>Hello, Welcome!</h1>
+                <p>Don't have an account?</p>
+                <button class="btn register-btn">Register</button>
+            </div>
+            <div class="toggle-panel toggle-right">
+                <h1 class="edutrack">Insight360</h1>
+                <h1>Welcome Back!</h1>
+                <p>Already have an account?</p>
+                <button class="btn login-btn">Login</button>
+            </div>
+        </div>
+
+    </div>
+
+<script>
+    const container = document.querySelector('.container');
+    const registerBtn = document.querySelector('.register-btn');
+    const loginBtn = document.querySelector('.login-btn');
+
+    registerBtn.addEventListener('click', () => {
+        container.classList.add('active');
+    });
+
+    loginBtn.addEventListener('click', () => {
+        container.classList.remove('active');
+    });
+
+    // Error message 5 seconds baad hide ho jayega
+    setTimeout(function () {
+        const errorBox = document.querySelector('.error-message');
+        if (errorBox) {
+            errorBox.style.transition = 'opacity 1s ease';
+            errorBox.style.opacity = '0';
+            setTimeout(() => errorBox.style.display = 'none', 1000);
+        }
+    }, 5000);
+</script>
+</section>
+
+</body>
+</html>

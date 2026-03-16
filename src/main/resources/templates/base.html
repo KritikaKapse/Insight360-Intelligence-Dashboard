@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:fragment="layout(content)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title}">Insight360</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+    <link rel="stylesheet" th:href="@{/css/operations-hub.css}">
+    <link rel="stylesheet" th:href="@{/css/client-intelligence.css}">
+    <link rel="stylesheet" th:href="@{/css/team-workspace.css}">
+    <link rel="stylesheet" th:href="@{/css/digital-presence.css}">
+    <link rel="stylesheet" th:href="@{/css/marketing.css}">
+    <link rel="stylesheet" th:href="@{/css/hrrecruitment.css}">
+    <link rel="stylesheet" th:href="@{/css/pricing.css}">
+
+    <style>
+        .navbar-nav { align-items: center; }
+        .nav-btn-custom {
+            display: flex; align-items: center; justify-content: center;
+            height: 38px; padding: 0 20px; border-radius: 8px;
+            font-weight: 600; transition: 0.3s;
+            border: 2px solid #ffffff !important; color: #ffffff !important;
+            background: transparent;
+            text-decoration: none;
+        }
+        .nav-btn-custom:hover { background-color: #ffffff !important; color: #37474f !important; }
+        .main-content { padding-top: 80px; min-height: 100vh; width: 100%; }
+        
+        /* Navbar Styling */
+        .navbar { background-color: #37474f; }
+        .nav-link { color: white !important; }
+        .dropdown-menu { min-width: 280px; padding: 15px; border-radius: 12px; }
+
+        /* Dropdown Card Items */
+        .dropdown-card-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-radius: 8px;
+            transition: background 0.2s;
+            color: inherit;
+            text-decoration: none;
+        }
+        .dropdown-card-item:hover { background-color: #f8f9fa; }
+        .dropdown-card-item i { font-size: 24px; margin-right: 15px; }
+        .card-blue i { color: #0d6efd; }
+        .card-green i { color: #198754; }
+        .card-purple i { color: #6f42c1; }
+        .card-orange i { color: #fd7e14; }
+
+        /* Mega Menu link styling */
+        .menu-column-header { font-size: 0.75rem; letter-spacing: 1px; color: #6c757d; }
+        .dropdown-item i { margin-right: 8px; font-size: 1.1rem; vertical-align: middle; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top shadow">
+  <div class="container-fluid px-lg-5"> 
+    <a class="navbar-brand fw-bold text-white fs-4" th:href="@{/}">Insight360</a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+      <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Products</a>
+          <ul class="dropdown-menu shadow-lg border-0">
+            <li><a th:href="@{/products/client-intelligence}" class="dropdown-card-item card-blue mb-2"><i class='bx bx-trending-up'></i><div class="card-content"><h6 class="mb-0">Client Intelligence</h6><small class="text-muted">Modern CRM & Sales</small></div></a></li>
+            <li><a th:href="@{/products/operations-hub}" class="dropdown-card-item card-green mb-2"><i class='bx bx-check-double'></i><div class="card-content"><h6 class="mb-0">Operations Hub</h6><small class="text-muted">Automation & Sync</small></div></a></li>
+            <li><a th:href="@{/products/team-workspace}" class="dropdown-card-item card-purple mb-2"><i class='bx bx-group'></i><div class="card-content"><h6 class="mb-0">Team Workspace</h6><small class="text-muted">Collaboration Tools</small></div></a></li>
+            <li><a th:href="@{/products/digital-presence}" class="dropdown-card-item card-orange"><i class='bx bx-globe'></i><div class="card-content"><h6 class="mb-0">Digital Presence</h6><small class="text-muted">Sites & Stores</small></div></a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown mega-dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Solutions</a>
+          <div class="dropdown-menu shadow-lg border-0" style="width: 800px;">
+            <div class="container-fluid">
+              <div class="row p-3">
+                <div class="col-md-3">
+                  <div class="menu-column-header mb-3 text-uppercase fw-bold"><i class='bx bx-user-pin'></i> By Role</div>
+                  <a th:href="@{/solutions/marketing}" class="dropdown-item py-2 text-dark rounded"><i class='bx bx-bullseye text-primary'></i> Marketing</a>
+                  <a th:href="@{/solutions/hr-recruitment}" class="dropdown-item py-2 text-dark rounded"><i class='bx bx-user-plus text-success'></i> HR & Recruitment</a>
+                  <a href="#" class="dropdown-item py-2 text-dark rounded"><i class='bx bx-task text-warning'></i> Project Managers</a>
+                </div>
+                <div class="col-md-3">
+                  <div class="menu-column-header mb-3 text-uppercase fw-bold"><i class='bx bx-briefcase'></i> By Industry</div>
+                  <a href="#" class="dropdown-item py-2 text-dark rounded">Real Estate</a>
+                  <a href="#" class="dropdown-item py-2 text-dark rounded">Retail & E-commerce</a>
+                  <a href="#" class="dropdown-item py-2 text-dark rounded">Healthcare</a>
+                </div>
+                <div class="col-md-3">
+                  <div class="menu-column-header mb-3 text-uppercase fw-bold"><i class='bx bx-target-lock'></i> By Goal</div>
+                  <a href="#" class="dropdown-item py-2 text-dark rounded">Productivity</a>
+                  <a href="#" class="dropdown-item py-2 text-dark rounded">Communication</a>
+                  <a href="#" class="dropdown-item py-2 text-dark rounded">Management</a>
+                </div>
+                <div class="col-md-3 text-center bg-light rounded p-3 d-flex flex-column justify-content-center">
+                  <h6 class="text-dark fw-bold">Need Help?</h6>
+                  <p class="small text-muted">Talk to our experts for custom setup.</p>
+                  <button class="btn btn-primary btn-sm rounded-pill px-4 shadow-sm">Contact Us</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" th:href="@{/pricing}">Pricing</a>
+        </li>
+      </ul>
+
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 d-flex flex-row align-items-center gap-2">
+        <li class="nav-item"><a th:href="@{/demo}" class="nav-btn-custom">Start Demo</a></li>
+        <li class="nav-item"><a th:href="@{/login}" class="nav-btn-custom">Login</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="main-content">
+    <div th:replace="${content}"></div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

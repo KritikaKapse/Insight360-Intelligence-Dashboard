@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasks Dashboard | Insight360</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+    <style>
+        /* Bitrix Task Page Extra CSS */
+        .top-nav-links { display: flex; gap: 5px; list-style: none; margin: 0; padding: 0; }
+        .top-nav-links li a { text-decoration: none; color: #525c69; font-size: 14px; font-weight: 500; padding: 8px 15px; border-radius: 4px; transition: 0.3s; }
+        .top-nav-links li a:hover, .top-nav-links li a.active-link { background: #eef2f4; color: #000; }
+        
+        .overview-boxes { display: flex; justify-content: flex-start; gap: 25px; flex-wrap: wrap; }
+        .overview-boxes .box { width: calc(33% - 25px); min-width: 250px; }
+
+        .btn-create { background: #bbed21; color: #535c69; font-weight: bold; border-radius: 20px; padding: 5px 25px; border: none; transition: 0.3s; }
+        .btn-create:hover { background: #a5d41e; transform: scale(1.05); }
+
+        /* Task Filter Bar Style */
+        .task-filter-bar { background: #fff; padding: 10px 20px; border-bottom: 1px solid #edeef0; display: flex; align-items: center; gap: 20px; }
+        .filter-item { color: #525c69; font-size: 13px; cursor: pointer; font-weight: 500; }
+        .filter-item.active { color: #000; border-bottom: 2px solid #000; padding-bottom: 5px; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo-details">
+            <i class='bx bxs-shield-quarter icon'></i>
+            <div class="logo_name">Insight360</div>
+        </div>
+        <ul class="nav-list">
+            <li><a th:href="@{/admin/dashboard}" class="active"><i class='bx bxs-grid-alt'></i><span class="links_name">Tasks</span></a></li>
+            <li><a th:href="@{/admin/crm}"><i class='bx bxs-briefcase'></i><span class="links_name">CRM</span></a></li>
+            <li><a th:href="@{/admin/employees}"><i class='bx bxs-user-circle'></i><span class="links_name">Employees</span></a></li>
+            <li><a th:href="@{/admin/chat}"><i class='bx bxs-chat'></i><span class="links_name">Chat & Calls</span></a></li>
+            <li><a th:href="@{/admin/settings}"><i class='bx bxs-cog'></i><span class="links_name">Settings</span></a></li>
+            <li class="log_out"><a th:href="@{/logout}"><i class='bx bx-log-out'></i><span class="links_name">Log out</span></a></li>
+        </ul>
+    </div>
+
+    <section class="home-section">
+        <nav>
+            <div class="sidebar-button">
+                <ul class="top-nav-links">
+                    <li><a th:href="@{/admin/dashboard}" class="active-link">All Tasks</a></li>
+                    <li><a href="#">Projects</a></li>
+                    <li><a href="#">Efficiency</a></li>
+                </ul>
+            </div>
+            <div class="profile-details">
+                <button class="btn-create me-3">+ CREATE TASK</button>
+                <span class="admin_name" th:text="${#strings.toUpperCase('Administrator')}">Admin</span>
+            </div>
+        </nav>
+
+        <div class="home-content">
+            <div class="overview-boxes mb-4">
+                <div class="box">
+                    <div class="right-side">
+                        <div class="box-topic">Ongoing Tasks</div>
+                        <div class="number">12</div>
+                        <div class="indicator"><span class="text" style="color: #29ad2e;">Active Now</span></div>
+                    </div>
+                    <i class='bx bx-task cart'></i>
+                </div>
+                <div class="box">
+                    <div class="right-side">
+                        <div class="box-topic">Efficiency</div>
+                        <div class="number">98%</div>
+                        <div class="indicator"><span class="text">Monthly Average</span></div>
+                    </div>
+                    <i class='bx bx-line-chart cart' style="background: #e1f5fe; color: #03a9f4;"></i>
+                </div>
+            </div>
+
+            <div class="task-filter-bar mb-3 shadow-sm rounded">
+                <div class="filter-item active">Ongoing</div>
+                <div class="filter-item">Assisting</div>
+                <div class="filter-item">Set by me</div>
+                <div class="filter-item">Following</div>
+            </div>
+
+            <div class="user-boxes">
+                <div class="recent-user box p-0">
+                    <div class="p-3 border-bottom d-flex justify-content-between">
+                        <h6 class="fw-bold mb-0">Active Task List</h6>
+                        <i class='bx bx-filter-alt text-muted' style="cursor:pointer"></i>
+                    </div>
+                    
+                    <div class="user-details p-3">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>TASK NAME</th>
+                                    <th>DEADLINE</th>
+                                    <th>RESPONSIBLE</th>
+                                    <th>STATUS</th>
+                                    <th class="text-end">PRIORITY</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><i class='bx bx-star me-2 text-warning'></i> CRM Database Integration</td>
+                                    <td>28 Feb 2026</td>
+                                    <td class="fw-bold">Kritika (Admin)</td>
+                                    <td><span class="badge bg-success">In Progress</span></td>
+                                    <td class="text-end text-danger fw-bold">High</td>
+                                </tr>
+                                <tr>
+                                    <td><i class='bx bx-star me-2 text-muted'></i> Client Meeting Preparation</td>
+                                    <td>02 Mar 2026</td>
+                                    <td>Yash (Manager)</td>
+                                    <td><span class="badge bg-warning text-dark">Pending</span></td>
+                                    <td class="text-end text-primary">Normal</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

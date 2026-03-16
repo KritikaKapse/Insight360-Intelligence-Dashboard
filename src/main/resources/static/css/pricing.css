@@ -1,0 +1,121 @@
+@charset "UTF-8";
+@charset "UTF-8";
+
+.pricing-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 0 20px 40px;
+}
+
+.pricing-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 12px;
+    max-width: 1200px;
+    width: 100%;
+}
+
+.pricing-card {
+    background: #ffffff;
+    border: 1px solid #e0e6ed;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-header {
+    padding: 40px 25px 30px;
+    min-height: 320px;
+    position: relative;
+    text-align: left;
+}
+
+.free-tag {
+    position: absolute;
+    left: 0;
+    top: 50px;
+    background: #76bc21;
+    color: white;
+    padding: 10px 5px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 0 4px 4px 0;
+}
+
+.plan-name { font-size: 26px; font-weight: 500; margin-bottom: 20px; }
+.blue-text { color: #52a7e0; }
+.grey-text { color: #555; }
+
+.price { font-size: 32px; font-weight: 500; color: #333; }
+.billing { font-size: 12px; color: #999; margin-bottom: 20px; }
+
+.user-badge {
+    background: #eef7fe;
+    color: #52a7e0;
+    padding: 6px 15px;
+    border-radius: 4px;
+    font-size: 13px;
+    display: inline-block;
+    margin-bottom: 25px;
+}
+.user-badge.dark { background: #f2f2f2; color: #666; }
+
+/* Active BUY Button for everyone */
+.btn-container { margin-top: 10px; }
+
+.buy-btn-small {
+    display: inline-block;
+    padding: 8px 35px;
+    background-color: #52a7e0;
+    color: white !important;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.buy-btn-small:hover {
+    background-color: #3d8fcc;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(82, 167, 224, 0.2);
+}
+
+.features-section {
+    background-color: #f9fbfd;
+    padding: 25px;
+    border-top: 1px solid #edf2f6;
+    flex-grow: 1;
+}
+
+.feature-group { margin-bottom: 20px; }
+.group-title {
+    font-size: 10px;
+    font-weight: 800;
+    color: #b0bec5;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.feature-item {
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: #455a64;
+    display: flex;
+    align-items: center;
+}
+
+.icon-blue { color: #52a7e0; font-size: 16px; margin-right: 10px; }
+
+.comparison-link {
+    color: #52a7e0;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    border-bottom: 1px dashed #52a7e0;
+    padding-bottom: 2px;
+}

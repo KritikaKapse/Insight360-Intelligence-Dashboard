@@ -1,0 +1,63 @@
+@charset "UTF-8";
+@charset "UTF-8";
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+:root {
+    --primary-color: #0A2558;
+    --sidebar-color: #0A2558;
+    --bg-color: #f5f7ff;
+    --white: #ffffff;
+}
+
+body { background-color: var(--bg-color); }
+
+/* Sidebar */
+.sidebar {
+    position: fixed; height: 100%; width: 240px;
+    background: var(--sidebar-color); transition: all 0.5s ease;
+}
+
+.sidebar .logo-details {
+    height: 80px; display: flex; align-items: center;
+    padding: 0 20px; color: var(--white);
+}
+
+.sidebar .nav-links { margin-top: 10px; list-style: none; padding: 0; }
+.sidebar .nav-links li { position: relative; height: 50px; width: 100%; }
+
+.sidebar .nav-links li a {
+    height: 100%; width: 100%; display: flex; align-items: center;
+    text-decoration: none; color: #cad1ff; transition: all 0.4s ease; padding-left: 20px;
+}
+
+.sidebar .nav-links li a:hover, .sidebar .nav-links li a.active {
+    background: #081d45; color: var(--white);
+}
+
+.sidebar .nav-links li i { min-width: 60px; text-align: center; font-size: 18px; }
+.sidebar .nav-links .log_out { position: absolute; bottom: 0; width: 100%; }
+
+/* Main Section */
+.home-section {
+    position: relative; min-height: 100vh;
+    width: calc(100% - 240px); left: 240px; transition: all 0.5s ease;
+}
+
+nav {
+    display: flex; justify-content: space-between; height: 70px;
+    background: var(--white); align-items: center; position: fixed;
+    width: calc(100% - 240px); left: 240px; z-index: 100;
+    padding: 0 20px; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+}
+
+.home-content { padding-top: 100px; }
+
+/* Responsive Grid Fix */
+@media (max-width: 1000px) {
+    .sidebar { width: 70px; }
+    .sidebar .links_name, .sidebar .logo_name { display: none; }
+    .home-section { width: calc(100% - 70px); left: 70px; }
+    nav { width: calc(100% - 70px); left: 70px; }
+}

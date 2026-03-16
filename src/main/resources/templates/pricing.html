@@ -1,0 +1,105 @@
+ <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+      th:replace="~{base :: layout(~{::content})}">
+<head>
+    <title th:text="${title}">Pricing Plans | Insight360</title>
+</head>
+<body>
+
+    <div th:fragment="content">
+        <div class="pricing-header text-center py-5">
+            <h1 class="fw-bold display-5">Flat Pricing</h1>
+            <p class="text-muted fs-5">Transparent plans for every stage of your business growth.</p>
+        </div>
+
+        <div class="pricing-wrapper">
+            <div class="pricing-container">
+                
+                <div class="pricing-card" th:each="plan : ${plans}">
+                    <div class="card-header">
+                        <span class="free-tag" th:if="${plan.name == 'Basic'}">Free</span>
+                        
+                        <h2 class="plan-name" 
+                            th:classappend="${plan.colorClass}" 
+                            th:text="${plan.name}">Plan Name</h2>
+                        
+                        <div class="price">Rs. <span th:text="${plan.price}">0,000</span></div>
+                        <p class="billing">/ organization / month / billed annually <i class='bx bx-info-circle'></i></p>
+                        
+                        <div class="user-badge" 
+                             th:classappend="${plan.name == 'Enterprise'} ? 'dark' : ''"
+                             th:text="'includes ' + ${plan.users} + ' users'">
+                             includes 5 users
+                        </div>
+                        
+                        <div class="btn-container">
+                            <a href="javascript:void(0)" class="buy-btn-small" data-bs-toggle="modal" data-bs-target="#authModal">
+                                BUY
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="features-section">
+                        <div class="feature-group">
+                            <div class="group-title">Key Capabilities</div>
+                            <div class="feature-item">
+                                <i class='bx bx-hdd icon-blue'></i> 
+                                <span th:text="${plan.storage}">Storage</span>&nbsp;Online Storage
+                            </div>
+                            <div class="feature-item">
+                                <i class='bx bx-user icon-blue'></i> 
+                                <span th:text="${plan.users}">Users</span>&nbsp;Users included
+                            </div>
+                        </div>
+
+                        <div class="feature-group">
+                            <div class="group-title">Collaboration & Tools</div>
+                            <div class="feature-item"><i class='bx bx-check icon-blue'></i> HD Video Calls & Chat</div>
+                            <div class="feature-item"><i class='bx bx-check icon-blue'></i> Tasks & Project Mgmt</div>
+                            <div class="feature-item" th:each="feat : ${plan.features}">
+                                <i class='bx bx-check icon-blue'></i> 
+                                <span th:text="${feat}">Feature</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center my-5 pb-5">
+            <a th:href="@{/pricing-details}" class="btn btn-link text-decoration-none fw-bold fs-5 comparison-link-btn">
+                Detailed plan comparison <i class='bx bx-chevron-right'></i>
+            </a>
+        </div>
+
+        <div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" style="max-width: 380px;">
+                <div class="modal-content border-0 shadow-lg" style="border-radius: 8px;">
+                    <div class="modal-body p-4 position-relative">
+                        <button type="button" class="btn-close position-absolute top-0 end-0 m-2" data-bs-dismiss="modal" aria-label="Close"></button>
+                        
+                        <div class="py-2">
+                            <p class="mb-4 text-dark" style="font-size: 1.05rem; line-height: 1.5;">
+                                Authorize to enter your company's Insight360.
+                            </p>
+                            
+                            <a th:href="@{/login}" class="btn btn-primary w-100 py-2 mb-4 fw-bold shadow-sm" 
+                               style="background-color: #2fc6f6; border: none; border-radius: 4px;">
+                                LOG IN
+                            </a>
+                            
+                            <div class="pt-3" style="border-top: 1px solid #eee;">
+                                <p class="small text-muted mb-1">Don't have Insight360 yet?</p>
+                                <a th:href="@{/demo}" class="fw-bold text-decoration-none" style="color: #7bb32e; font-size: 0.85rem;">
+                                    CREATE YOUR INSIGHT360 NOW
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

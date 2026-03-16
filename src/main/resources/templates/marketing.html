@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::content})}">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <section th:fragment="content" class="ops-terminal-wrapper">
+        
+        <div class="container-fluid h-100 p-0">
+            <div class="row g-0 h-100">
+                
+                <div class="col-auto d-none d-xl-flex flex-column align-items-center py-5 border-end nav-column">
+                    <div class="vertical-brand mb-5">
+                        <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="25" y="25" width="50" height="50" rx="4" stroke="#0f172a" stroke-width="6"/>
+                            <circle cx="50" cy="50" r="10" fill="#2563eb"/>
+                        </svg>
+                    </div>
+                    <div class="vertical-text text-uppercase text-dark fw-bold small opacity-50">
+                        Marketing Solution — v5.0
+                    </div>
+                    <div class="mt-auto">
+                        <div class="status-indicator-vertical">
+                            <span class="pulse-dark"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col py-4 px-5 overflow-auto custom-scroll">
+                    
+                    <div class="d-flex justify-content-between align-items-end mb-5">
+                        <div>
+                            <h6 class="text-primary text-uppercase fw-bold ls-2 mb-2">Growth Engine</h6>
+                            <h1 class="display-4 fw-bold text-dark mb-0">Marketing <span class="text-primary">Precision</span></h1>
+                        </div>
+                        <div class="terminal-stats d-flex gap-4">
+                            <div class="t-stat">
+                                <span class="d-block text-muted smaller fw-bold">CAMPAIGN ROI</span>
+                                <span class="text-dark fw-bold fs-4">4.2x <span class="text-success small"><i class='bx bx-trending-up'></i></span></span>
+                            </div>
+                            <div class="t-stat">
+                                <span class="d-block text-muted smaller fw-bold">SYNC STATUS</span>
+                                <span class="text-dark fw-bold fs-4">100%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sober-hero-box border rounded-4 p-5 mb-5 shadow-sm bg-white">
+                        <div class="row align-items-center">
+                            <div class="col-lg-8">
+                                <span class="badge-faint mb-3">Precision Suite</span>
+                                <h2 class="fw-bold text-dark display-6 mb-3">Master your growth.</h2>
+                                <p class="text-muted fs-5 leading-relaxed">Simplify your customer journey. Sync your data and campaigns with tools built for modern marketing teams.</p>
+                                <div class="d-flex gap-3 mt-4">
+                                    <button class="btn btn-dark px-4 py-2 fw-bold rounded-2">Start Free Trial</button>
+                                    <button class="btn btn-outline-dark px-4 py-2 fw-bold rounded-2">Watch Demo</button>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 text-center d-none d-lg-block">
+                                <div class="faint-logo-bg">
+                                    <i class='bx bx-shape-square text-primary' style="font-size: 8rem; opacity: 0.1;"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h6 class="fw-bold text-dark">Insight Features</h6>
+                        <span class="smaller text-muted">Intelligent Data Unification Active</span>
+                    </div>
+
+                    <div class="row g-3 mb-5">
+                        <div th:each="tool : ${tools}" class="col-md-4">
+                            <div class="medium-dark-card p-4 shadow-sm border-0">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div class="icon-orb-sober">
+                                        <i th:class="'bx ' + ${tool.icon}"></i>
+                                    </div>
+                                    <div class="mini-status text-white-50">Active</div>
+                                </div>
+                                <h6 class="text-white fw-bold mb-2" th:text="${tool.title}">Lead Intelligence</h6>
+                                <p class="text-white-50 smaller mb-0" th:text="${tool.description}">Capture leads based on behavior.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 py-4 px-4 border-start bg-faint shadow-sm">
+                    <h6 class="text-dark fw-bold mb-5">Command Panel</h6>
+                    
+                    <div class="sidebar-action-card p-4 rounded-4 shadow-lg mb-4">
+                        <h4 class="text-white fw-bold mb-3">Ready to scale?</h4>
+                        <p class="text-white-50 smaller mb-4">Experience high-velocity intelligence with our premium suite. No credit card required.</p>
+                        <button class="btn btn-light w-100 fw-bold py-2 rounded-2">Join Now</button>
+                    </div>
+
+                    <div class="metric-list d-grid gap-3">
+                        <div class="metric-item-sober p-3 border rounded-3 bg-white">
+                            <span class="d-block text-muted smaller fw-bold">DATA POINTS</span>
+                            <span class="text-dark fw-bold">14.2M processed</span>
+                        </div>
+                        <div class="metric-item-sober p-3 border rounded-3 bg-white">
+                            <span class="d-block text-muted smaller fw-bold">SYSTEM LOAD</span>
+                            <div class="progress mt-2" style="height: 4px;">
+                                <div class="progress-bar bg-primary" style="width: 24%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+</body>
+</html>

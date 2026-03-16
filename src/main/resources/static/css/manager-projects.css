@@ -1,0 +1,203 @@
+@charset "UTF-8";
+/* Google Font Import */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --primary-color: #0A2558;
+    --sidebar-color: #0A2558;
+    --bg-color: #f5f7ff;
+    --white: #ffffff;
+    --text-muted: #6c757d;
+}
+
+body {
+    background-color: var(--bg-color);
+}
+
+/* Sidebar Styling */
+.sidebar {
+    position: fixed;
+    height: 100%;
+    width: 240px;
+    background: var(--sidebar-color);
+    transition: all 0.5s ease;
+}
+
+.sidebar .logo-details {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    color: var(--white);
+}
+
+.sidebar .logo-details i {
+    font-size: 28px;
+    font-weight: 500;
+}
+
+.sidebar .logo-details .logo_name {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.sidebar .nav-links {
+    margin-top: 10px;
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar .nav-links li {
+    position: relative;
+    height: 50px;
+    width: 100%;
+}
+
+.sidebar .nav-links li a {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    transition: all 0.4s ease;
+    color: #cad1ff;
+    padding-left: 20px;
+}
+
+.sidebar .nav-links li a:hover,
+.sidebar .nav-links li a.active {
+    background: #081d45;
+    color: var(--white);
+}
+
+.sidebar .nav-links li i {
+    min-width: 60px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.sidebar .nav-links .log_out {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+
+/* Home Section */
+.home-section {
+    position: relative;
+    background: var(--bg-color);
+    min-height: 100vh;
+    width: calc(100% - 240px);
+    left: 240px;
+    transition: all 0.5s ease;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    height: 70px; /* Thoda chota kiya */
+    background: var(--white);
+    align-items: center;
+    position: fixed;
+    width: calc(100% - 240px);
+    left: 240px;
+    z-index: 100;
+    padding: 0 20px;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+.home-content {
+    position: relative;
+    padding-top: 90px;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/* --- SMALLER OVERVIEW BOXES --- */
+.overview-boxes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.overview-boxes .box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(100% / 3 - 15px);
+    background: var(--white);
+    padding: 12px 18px; /* Padding kam ki */
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.overview-boxes .box-topic {
+    font-size: 14px; /* Text size choti ki */
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.overview-boxes .number {
+    display: inline-block;
+    font-size: 24px; /* Number size kam ki */
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.overview-boxes .box i.cart {
+    font-size: 24px; /* Icon size choti ki */
+    height: 40px;
+    width: 40px;
+    line-height: 40px;
+    border-radius: 10px;
+}
+
+/* --- SMALLER PROJECT CARDS --- */
+.project-card {
+    padding: 15px !important; /* Internal padding kam ki */
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+}
+
+.project-card h5 {
+    font-size: 1rem; /* Heading choti ki */
+    margin-bottom: 5px;
+}
+
+.project-card p.text-muted {
+    font-size: 0.8rem; /* Description text chota kiya */
+    line-height: 1.4;
+}
+
+.progress {
+    height: 6px !important; /* Bar patli ki */
+    border-radius: 10px;
+}
+
+/* Tables Styling */
+.table thead th {
+    background-color: #f8f9fa;
+    color: var(--sidebar-color);
+    font-weight: 600;
+    font-size: 11px; /* Thoda aur chota */
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+    .sidebar { width: 70px; }
+    .sidebar .logo_name, .sidebar .links_name { display: none; }
+    .home-section { width: calc(100% - 70px); left: 70px; }
+    nav { width: calc(100% - 70px); left: 70px; }
+    .overview-boxes .box { width: calc(100% / 2 - 10px); }
+}

@@ -1,0 +1,101 @@
+@charset "UTF-8";
+
+@charset "UTF-8";
+
+/* Full Screen Wrapper */
+.trial-wrapper-full {
+    height: 100vh; /* Puri screen height */
+    width: 100%;
+    display: flex;
+    background-color: #ffffff;
+    overflow: hidden;
+}
+
+/* Card covering full area */
+.trial-card-full {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 0;
+}
+
+/* Left Sidebar Light Theme */
+.trial-sidebar-light {
+    background-color: #f8fafc;
+    border-right: 1px solid #eef2f6;
+    height: 100%;
+}
+
+/* Typography */
+.text-dark { color: #212529 !important; }
+.text-secondary { color: #495057 !important; }
+
+/* Input Styling */
+.custom-input-lg {
+    border: 1px solid #ced4da;
+    padding: 15px;
+    border-radius: 8px;
+    background-color: #fff;
+    font-size: 16px;
+}
+
+.custom-input-lg:focus {
+    border-color: #52a7e0;
+    box-shadow: 0 0 0 4px rgba(82, 167, 224, 0.15);
+}
+
+/* Bitrix Style Button */
+.btn-primary-bitrix-lg {
+    background-color: #52a7e0;
+    border: none;
+    color: white;
+    border-radius: 50px;
+    font-size: 16px;
+    letter-spacing: 1px;
+    transition: 0.3s ease;
+}
+
+.btn-primary-bitrix-lg:hover {
+    background-color: #3d8fcc;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(82, 167, 224, 0.3);
+}
+
+/* Social Login Divider */
+.social-divider {
+    position: relative;
+    font-size: 12px;
+    color: #adb5bd;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.social-divider:before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: #e9ecef;
+}
+
+.social-divider span {
+    background: #fff;
+    padding: 0 15px;
+    position: relative;
+    z-index: 2;
+}
+
+.social-btn-lg {
+    font-size: 32px;
+    text-decoration: none;
+    transition: transform 0.2s;
+}
+
+.social-btn-lg:hover {
+    transform: scale(1.2);
+}
+
+/* Utility to ensure full height */
+.h-100 { height: 100% !important; }

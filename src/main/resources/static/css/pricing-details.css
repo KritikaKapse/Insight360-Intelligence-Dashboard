@@ -1,0 +1,73 @@
+@charset "UTF-8";
+/* Pricing Page Full Screen Table Styles */
+.comparison-section {
+    background-color: #f8fafc;
+    min-height: 100vh;
+}
+
+.comparison-table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+/* Plan Headers Styling (Colors matching your screenshots) */
+.plan-header {
+    text-align: center;
+    padding: 25px !important;
+    font-weight: 700;
+    font-size: 1.1rem;
+    min-width: 150px;
+    color: #444;
+}
+
+.plan-header.free { background-color: #d8e3d3; } /* Light Green */
+.plan-header.basic { background-color: #e0f2fe; } /* Light Blue */
+.plan-header.standard { background-color: #cbd5e1; } /* Grey-Blue */
+.plan-header.professional { background-color: #dbeafe; } /* Sky Blue */
+.plan-header.enterprise { background-color: #f1f5f9; } /* Pale Blue */
+
+/* Feature Column */
+.feature-col {
+    background-color: #fff;
+    position: sticky;
+    left: 0;
+    z-index: 5;
+    font-weight: 600;
+    color: #64748b;
+    padding: 20px !important;
+}
+
+.feature-name {
+    font-size: 0.95rem;
+    color: #334155;
+    padding-left: 20px !important;
+}
+
+/* Category Rows */
+.section-row td {
+    background-color: #f1f5f9;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    color: #475569;
+    padding: 12px 20px !important;
+    border: none;
+}
+
+/* Icons & Cells */
+.comparison-table td {
+    text-align: center;
+    vertical-align: middle;
+    padding: 15px !important;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.comparison-table td:first-child {
+    text-align: left;
+}
+
+/* Hover Effect */
+.comparison-table tbody tr:hover td {
+    background-color: #f8fafc;
+}

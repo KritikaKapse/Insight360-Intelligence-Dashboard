@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasks Dashboard | Insight360</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+    <style>
+        .top-nav-links { display: flex; gap: 5px; list-style: none; margin: 0; padding: 0; }
+        .top-nav-links li a { text-decoration: none; color: #525c69; font-size: 14px; font-weight: 500; padding: 8px 15px; border-radius: 4px; transition: 0.3s; }
+        .top-nav-links li a:hover, .top-nav-links li a.active-link { background: #eef2f4; color: #000; }
+        
+        .overview-boxes { display: flex; justify-content: flex-start; gap: 25px; flex-wrap: wrap; }
+        .overview-boxes .box { width: calc(33% - 25px); min-width: 250px; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 5px 10px rgba(0,0,0,0.1); }
+
+        .btn-create { background: #bbed21; color: #535c69; font-weight: bold; border-radius: 20px; padding: 5px 25px; border: none; transition: 0.3s; }
+        .btn-create:hover { background: #a5d41e; transform: scale(1.05); }
+
+        .task-filter-bar { background: #fff; padding: 10px 20px; border-bottom: 1px solid #edeef0; display: flex; align-items: center; gap: 20px; }
+        .filter-item { color: #525c69; font-size: 13px; cursor: pointer; font-weight: 500; text-decoration: none; }
+        .filter-item.active { color: #000; border-bottom: 2px solid #000; padding-bottom: 5px; }
+        
+        /* Status Badge Colors */
+        .bg-ongoing { background-color: #e3fcef; color: #0f5132; }
+        .bg-completed { background-color: #f0f0f0; color: #6c757d; }
+        .priority-high { color: #dc3545; }
+        .priority-normal { color: #0d6efd; }
+        
+        .action-icon { font-size: 1.2rem; transition: 0.2s; }
+        .action-icon:hover { transform: scale(1.2); }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo-details">
+            <i class='bx bxs-shield-quarter icon'></i>
+            <div class="logo_name">Insight360</div>
+        </div>
+        <ul class="nav-list">
+            <li><a th:href="@{/admin/dashboard}" class="active"><i class='bx bxs-grid-alt'></i><span class="links_name">Tasks</span></a></li>
+            <li><a th:href="@{/admin/projects}"><i class='bx bxs-layer'></i><span class="links_name">Projects</span></a></li>
+            <li><a th:href="@{/admin/crm}"><i class='bx bxs-briefcase'></i><span class="links_name">CRM</span></a></li>
+            <li><a th:href="@{/admin/employees}"><i class='bx bxs-user-circle'></i><span class="links_name">Employees</span></a></li>
+            <li><a th:href="@{/admin/chat}"><i class='bx bxs-chat'></i><span class="links_name">Chat & Calls</span></a></li>
+            <li><a th:href="@{/admin/settings}"><i class='bx bxs-cog'></i><span class="links_name">Settings</span></a></li>
+            <li class="log_out"><a th:href="@{/logout}"><i class='bx bx-log-out'></i><span class="links_name">Log out</span></a></li>
+        </ul>
+    </div>
+
+    <section class="home-section">
+        <nav>
+            <div class="sidebar-button">
+                <ul class="top-nav-links">
+                    <li><a th:href="@{/admin/dashboard}" class="active-link">All Tasks</a></li>
+                    <li><a th:href="@{/admin/projects}">Projects</a></li>
+                </ul>
+            </div>
+            <div class="profile-details">
+                <button class="btn-create me-3" data-bs-toggle="modal" data-bs-target="#createTaskModal">+ CREATE TASK</button>
+                <span class="admin_name">ADMINISTRATOR</span>
+            </div>
+        </nav>
+
+        <div class="home-content">
+            <div class="overview-boxes mb-4">
+                <div class="box">
+                    <div class="right-side">
+                        <div class="box-topic">Ongoing Tasks</div>
+                        <div class="number" th:text="${totalCount}">0</div>
+                        <div class="indicator">
+                            <i class='bx bx-up-arrow-alt'></i>
+                            <span class="text">Live from Database</span>
+                        </div>
+                    </div>
+                    <i class='bx bx-task cart'></i>
+                </div>
+            </div>
+
+            <div class="task-filter-bar mb-3 shadow-sm rounded">
+                <a th:href="@{/admin/dashboard(tab='Ongoing')}" 
+                   class="filter-item" 
+                   th:classappend="${activeTab == 'Ongoing' ? 'active' : ''}">Ongoing</a>
+                
+                <a th:href="@{/admin/dashboard(tab='Completed')}" 
+                   class="filter-item" 
+                   th:classappend="${activeTab == 'Completed' ? 'active' : ''}">History</a>
+            </div>
+
+            <div class="user-boxes">
+                <div class="recent-user box p-0 shadow-sm" style="background: #fff; border-radius: 12px;">
+                    <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+                        <h6 class="fw-bold mb-0" th:text="${activeTab == 'Ongoing' ? 'Active Task List' : 'Completed Tasks History'}">Task List</h6>
+                        <span class="badge bg-light text-dark" th:text="${#calendars.format(#calendars.createNow(), 'dd MMM yyyy')}">Date</span>
+                    </div>
+                    
+                    <div class="user-details p-3">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>TASK NAME</th>
+                                    <th>DEADLINE</th>
+                                    <th>RESPONSIBLE</th>
+                                    <th>STATUS</th>
+                                    <th>PRIORITY</th>
+                                    <th class="text-end">ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="task : ${tasks}">
+                                    <td><i class='bx bx-star me-2 text-warning'></i> <span th:text="${task.taskName}">Task Name</span></td>
+                                    <td><i class='bx bx-calendar-event me-1'></i> <span th:text="${task.deadline}">Date</span></td>
+                                    <td><span class="fw-bold" th:text="${task.responsible}">Responsible</span></td>
+                                    <td>
+                                        <span class="badge" 
+                                              th:classappend="${task.status == 'Ongoing' ? 'bg-ongoing' : 'bg-completed'}" 
+                                              th:text="${task.status}">Status</span>
+                                    </td>
+                                    <td class="fw-bold" 
+                                        th:text="${task.priority}"
+                                        th:classappend="${task.priority == 'High' ? 'priority-high' : 'priority-normal'}">Priority</td>
+                                    <td class="text-end">
+                                        <a th:if="${task.status == 'Ongoing'}" 
+                                           th:href="@{'/admin/completeTask/' + ${task.id}}" 
+                                           class="text-success me-2 action-icon" title="Mark as Completed">
+                                            <i class='bx bx-check-circle'></i>
+                                        </a>
+                                        <a th:href="@{'/admin/deleteTask/' + ${task.id}}" 
+                                           class="text-danger action-icon" 
+                                           title="Delete Task"
+                                           onclick="return confirm('Kya aap is task ko delete karna chahte hain?')">
+                                            <i class='bx bx-trash'></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                <tr th:if="${tasks == null || tasks.empty}">
+                                    <td colspan="6" class="text-center py-5 text-muted">
+                                        <i class='bx bx-folder-open d-block fs-1'></i>
+                                        No tasks found in this section.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal fade" id="createTaskModal" tabindex="-1" aria-labelledby="createTaskModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content shadow-lg border-0">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title fw-bold" id="createTaskModalLabel">New Task Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form th:action="@{/admin/saveTask}" method="POST">
+                    <div class="modal-body p-4">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">What needs to be done?</label>
+                            <input type="text" name="taskName" class="form-control" placeholder="e.g. Update CRM Database" required>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Deadline</label>
+                                <input type="date" name="deadline" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Priority</label>
+                                <select name="priority" class="form-select">
+                                    <option value="Normal">Normal</option>
+                                    <option value="High">High</option>
+                                    <option value="Low">Low</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label fw-semibold">Assign To</label>
+                            <input type="text" name="responsible" class="form-control" placeholder="Responsible person name" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 p-4 pt-0">
+                        <button type="button" class="btn btn-light px-4" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary px-4" style="background: #2fc6f6; border: none;">Save Task</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

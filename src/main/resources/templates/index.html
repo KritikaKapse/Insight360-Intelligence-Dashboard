@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+<body>
+
+<section class="marketplace-wrapper">
+    <div class="container-fluid px-md-5 py-5">
+        
+        <div class="row mb-5 align-items-stretch">
+            <div class="col-lg-3 col-md-4 mb-4 mb-md-0">
+                <div class="promo-banner-card h-100 rounded-4 p-4 text-white d-flex flex-column justify-content-between" 
+                     style="background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); min-height: 350px;">
+                    <div>
+                        <span class="badge bg-warning text-dark mb-2">Market Live</span>
+                        <h3 class="fw-bold">Trading Hub</h3>
+                        <p class="small opacity-75">Track real-time stocks, crypto, and forex data directly in your CRM.</p>
+                    </div>
+                    <button class="btn btn-outline-light btn-sm rounded-pill w-fit px-4">Go to Exchange</button>
+                </div>
+            </div>
+
+            <div class="col-lg-9 col-md-8">
+                <div class="section-header d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="fw-bold m-0 text-dark">Top Trading Integrations</h4>
+                    <a href="#" class="text-muted small text-decoration-none">View All ></a>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="app-card-modern shadow-sm rounded-4 p-3 bg-white h-100">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="payment-icon-box shadow-sm" style="background: #e3f2fd;">
+                                    <img th:src="@{/img/img1.jfif}" alt="Binance">
+                                </div>
+                            </div>
+                            <h6 class="fw-bold mt-3 mb-1">Crypto Connect(Live)</h6>
+                            <p class="x-small text-muted mb-3">Automated crypto portfolio tracking and trade alerts.</p>
+                            <div class="rating-stars"><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i> <span class="text-muted ms-1">(2.1k)</span></div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="app-card-modern shadow-sm rounded-4 p-3 bg-white h-100">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="payment-icon-box shadow-sm" style="background: #fff3e0;">
+                                    <img th:src="@{/img/img2.jfif}" alt="Stocks">
+                                </div>
+                            </div>
+                            <h6 class="fw-bold mt-3 mb-1">Stock Portfolio(Free)</h6>
+                            <p class="x-small text-muted mb-3">Real-time NSE/BSE stock updates and dividend tracking.</p>
+                            <div class="rating-stars"><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star-half'></i> <span class="text-muted ms-1">(890)</span></div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="app-card-modern shadow-sm rounded-4 p-3 bg-white h-100">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="payment-icon-box shadow-sm" style="background: #f3e5f5;">
+                                    <img th:src="@{/img/img3.jfif}" alt="Forex">
+                                </div>
+                            </div>
+                            <h6 class="fw-bold mt-3 mb-1">Forex Master(Pro)</h6>
+                            <p class="x-small text-muted mb-3">Currency conversion and global market analysis.</p>
+                            <div class="rating-stars"><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bx-star'></i> <span class="text-muted ms-1">(450)</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-5 align-items-stretch">
+            <div class="col-lg-3 col-md-4 mb-4 mb-md-0">
+                <div class="promo-banner-card h-100 rounded-4 p-4 text-white d-flex flex-column justify-content-between" 
+                     style="background: linear-gradient(135deg, #1e3c72, #2a5298); min-height: 350px;">
+                    <div>
+                        <span class="badge bg-info text-white mb-2">Security First</span>
+                        <h3 class="fw-bold">Payment Systems</h3>
+                        <p class="small opacity-75">Accept online payments from any country via integrated gateways.</p>
+                    </div>
+                    <button class="btn btn-light btn-sm rounded-pill w-fit px-4">All Gateways</button>
+                </div>
+            </div>
+
+            <div class="col-lg-9 col-md-8">
+                <div class="section-header d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="fw-bold m-0 text-dark">Verified Payment Gateways</h4>
+                    <a href="#" class="text-muted small text-decoration-none">All ></a>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="app-card-modern shadow-sm rounded-4 p-3 bg-white h-100">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="payment-icon-box shadow-sm">
+                                    <img th:src="@{/img/paymentsystem.jfif}" alt="Paytm">
+                                </div>
+                            </div>
+                            <h6 class="fw-bold mt-3 mb-1">Paytm Gateway</h6>
+                            <p class="x-small text-muted mb-3">Enable UPI, Wallet, and Netbanking for your clients.</p>
+                            <div class="rating-stars"><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i> <span class="text-muted ms-1">(15k)</span></div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="app-card-modern shadow-sm rounded-4 p-3 bg-white h-100">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="payment-icon-box shadow-sm" style="background: #212121;">
+                                    <img th:src="@{/img/cardprocessing.jfif}" alt="Square">
+                                </div>
+                            </div>
+                            <h6 class="fw-bold mt-3 mb-1">Square Card Pay</h6>
+                            <p class="x-small text-muted mb-3">Simplified card processing for small and large businesses.</p>
+                            <div class="rating-stars"><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star-half'></i> <span class="text-muted ms-1">(4k)</span></div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="app-card-modern shadow-sm rounded-4 p-3 bg-white h-100">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="payment-icon-box shadow-sm" style="background: #635bff;">
+                                    <img th:src="@{/img/migration.jfif}" alt="Stripe">
+                                </div>
+                            </div>
+                            <h6 class="fw-bold mt-3 mb-1">Stripe Checkout</h6>
+                            <p class="x-small text-muted mb-3">Optimized checkout flow for global card processing.</p>
+                            <div class="rating-stars"><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i> <span class="text-muted ms-1">(12k)</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="migration-hero-card rounded-5 overflow-hidden shadow-lg border-0" 
+                     style="background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);">
+                    <div class="row g-0 align-items-center">
+                        <div class="col-md-8 p-5 text-white">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class='bx bx-rocket fs-2 me-2 text-warning'></i>
+                                <span class="fw-bold text-uppercase small ls-2">Switch Faster</span>
+                            </div>
+                            <h1 class="display-4 fw-bold mb-3">Migration to Insight360</h1>
+                            <p class="lead mb-4 opacity-75">
+                                Shift from Bitrix24, Zoho, or Salesforce with zero data loss. Our intelligent wizard maps your leads, deals, and contacts automatically.
+                            </p>
+                            <div class="d-flex gap-3 mt-4">
+                                <button class="btn btn-light btn-lg rounded-pill px-5 fw-bold shadow-sm">Start Wizard</button>
+                                <button class="btn btn-outline-light btn-lg rounded-pill px-4">Contact Support</button>
+                            </div>
+                        </div>
+                        <div class="col-md-4 d-none d-md-block text-center position-relative">
+                             <img th:src="@{/img/m1.jpeg}" class="img-fluid p-4 rounded-circle migration-float-img" 
+                                  style="width: 280px; height: 280px; object-fit: cover; border: 8px solid rgba(255,255,255,0.2);">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+</body>
+</html>

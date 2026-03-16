@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Team History | Insight360</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        body { background-color: #f4f7f6; }
+        .employee-card { transition: 0.3s; border-radius: 15px; }
+        .employee-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important; }
+        .home-content { padding: 30px; }
+    </style>
+</head>
+<body>
+
+<div class="home-content">
+    <div class="row mb-4">
+        <div class="col-md-4"><div class="card p-3 border-0 shadow-sm"><h6>Team Size</h6><h4 class="fw-bold" th:text="${employees.size()}">0</h4></div></div>
+        <div class="col-md-4"><div class="card p-3 border-0 shadow-sm"><h6>Pending Reminders</h6><h4 class="fw-bold text-warning">5</h4></div></div>
+        <div class="col-md-4"><div class="card p-3 border-0 shadow-sm"><h6>Conversion Rate</h6><h4 class="fw-bold text-success">85%</h4></div></div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4" th:each="emp : ${employees}">
+            <div class="employee-card card border-0 shadow-sm p-3">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                        <i class='bx bxs-user fs-4'></i>
+                    </div>
+                    <div class="ms-3">
+                        <h6 class="mb-0 fw-bold" th:text="${emp.loginName}">Name</h6>
+                        <small class="text-muted" th:text="${emp.userRole}">Role</small>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <a th:href="'tel:' + ${emp.phone}" class="btn btn-success btn-sm">
+                        <i class='bx bx-phone-call'></i> Call Now
+                    </a>
+                    <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#noteModal">
+                        <i class='bx bx-note'></i> Add/View Note
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="noteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title">Call Management</h5></div>
+            <form action="/manager/save-call-result" method="POST">
+                <div class="modal-body">
+                    <input type="hidden" name="clientId" value="1">
+                    <textarea name="note" class="form-control mb-2" placeholder="Write call details..."></textarea>
+                    <label>Next Follow-up Date:</label>
+                    <input type="date" name="nextDate" class="form-control">
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

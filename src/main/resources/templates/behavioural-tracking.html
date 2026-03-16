@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::content})}">
+<section th:fragment="content">
+    <div class="container-fluid px-4 py-4">
+        
+        <div class="row g-4 mb-4">
+            <div class="col-12">
+                <div class="ai-vertical-card shadow-lg border-0 rounded-4 p-5 text-white position-relative overflow-hidden">
+                    <div class="row align-items-center">
+                        <div class="col-md-9">
+                            <span class="badge rounded-pill bg-primary px-3">BEHAVIORAL ANALYTICS</span>
+                            <h2 class="fw-bold mt-2">Neural Strategic Console</h2>
+                            <p class="text-white-50 mb-0">Live tracking active. Analyzing real-time interaction patterns.</p>
+                        </div>
+                        <div class="col-md-3 text-md-end">
+                            <button class="btn btn-glass-premium rounded-pill px-4 py-2 fw-bold" onclick="window.location.reload();">
+                                <i class='bx bx-scan'></i> Refresh Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm rounded-4 p-4">
+                    <h5 class="fw-bold">User Interaction Patterns</h5>
+                    <p class="text-muted">Analyzing session-based neural triggers from database.</p>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr><th>User ID</th><th>Action</th><th>Timestamp</th><th>Risk Level</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr th:if="${activities.isEmpty()}">
+                                    <td colspan="4" class="text-center text-muted">No behavioral data captured yet.</td>
+                                </tr>
+                                <tr th:each="act : ${activities}">
+                                    <td class="fw-bold" th:text="${act.userId}">ID</td>
+                                    <td th:text="${act.action}">Action</td>
+                                    <td th:text="${act.timestamp != null ? #temporals.format(act.timestamp, 'HH:mm a') : 'N/A'}">Time</td>
+                                    <td>
+                                        <span th:classappend="${act.riskLevel == 'Critical' ? 'bg-danger text-white' : 'bg-success-subtle text-success'}" 
+                                              class="badge" th:text="${act.riskLevel}">Level</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm rounded-4 p-4 bg-dark text-white">
+                    <h6 class="fw-bold">Neural Insights</h6>
+                    <ul class="list-unstyled mt-3">
+                        <li class="mb-2"><i class='bx bx-check text-primary'></i> Pattern: <strong>High Engagement</strong></li>
+                        <li class="mb-2"><i class='bx bx-check text-primary'></i> Session: <strong>4m 12s</strong></li>
+                    </ul>
+                    <button class="btn btn-outline-light w-100 mt-3" onclick="window.print()">
+                        <i class='bx bxs-file-pdf'></i> Generate PDF Report
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</html>

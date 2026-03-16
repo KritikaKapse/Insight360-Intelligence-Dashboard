@@ -1,0 +1,135 @@
+@charset "UTF-8";
+/* Sidebar & Layout Styling */
+:root {
+    --primary-color: #0A2558;
+    --sidebar-width: 240px;
+    --bg-light: #f5f7ff;
+}
+
+body {
+    background-color: var(--bg-light);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+.sidebar {
+    position: fixed;
+    height: 100%;
+    width: var(--sidebar-width);
+    background: var(--primary-color);
+    transition: all 0.5s ease;
+    z-index: 100;
+}
+
+.sidebar .logo-details {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.sidebar .nav-links {
+    padding-top: 20px;
+    list-style: none;
+    padding-left: 0;
+}
+
+.sidebar .nav-links li {
+    position: relative;
+    height: 50px;
+    width: 100%;
+}
+
+.sidebar .nav-links li a {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #fff;
+    transition: all 0.4s ease;
+    padding-left: 20px;
+}
+
+.sidebar .nav-links li a:hover,
+.sidebar .nav-links li a.active {
+    background: #081d45;
+}
+
+.sidebar .nav-links li i {
+    min-width: 60px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.links_name {
+    font-size: 15px;
+    font-weight: 400;
+}
+
+/* Home Section & Nav */
+.home-section {
+    position: relative;
+    background: var(--bg-light);
+    min-height: 100vh;
+    width: calc(100% - var(--sidebar-width));
+    left: var(--sidebar-width);
+    transition: all 0.5s ease;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    height: 80px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    position: fixed;
+    width: calc(100% - var(--sidebar-width));
+    left: var(--sidebar-width);
+    z-index: 100;
+    padding: 0 20px;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+/* Table & Card Container */
+.table-container {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    margin-top: 20px;
+}
+
+.table thead th {
+    border-top: none;
+    color: #6c757d;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Status Badges */
+.badge {
+    font-weight: 500;
+    padding: 6px 12px;
+}
+
+/* Buttons Styling */
+.btn-success {
+    background-color: #28a745;
+    border: none;
+}
+
+.btn-outline-primary {
+    border: 1.5px solid #007bff;
+    color: #007bff;
+}
+
+.btn-outline-primary:hover {
+    background-color: #007bff;
+    color: white;
+}

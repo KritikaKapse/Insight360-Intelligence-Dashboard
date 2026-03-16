@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::content})}">
+
+<section th:fragment="content" class="dashboard-wrapper">
+    <div class="container-fluid px-4 py-4">
+        <div class="row g-4">
+            <div class="col-lg-9">
+                <div class="row g-4">
+                    
+                    <div class="col-12">
+                        <div class="ai-vertical-card shadow-lg border-0 rounded-4 overflow-hidden position-relative">
+                            <div class="ai-glow-top"></div>
+                            <div class="p-5 position-relative" style="z-index: 2;">
+                                <div class="row align-items-center">
+                                    <div class="col-md-2 text-center text-md-start">
+                                        <div class="ai-icon-hex-large shadow-lg mx-auto mx-md-0"><i class='bx bxs-bot bx-tada'></i></div>
+                                    </div>
+                                    <div class="col-md-7 text-white">
+                                        <span class="badge rounded-pill bg-primary px-3">AI INTELLIGENCE</span>
+                                        <h2 class="fw-bold mt-2">Neural Strategic Console</h2>
+                                        <p class="text-white-50 mb-0">Active signals: <strong>14.2k</strong>. Syncing: <strong th:text="${clients.size()}">0</strong> entities.</p>
+                                    </div>
+                                    <div class="col-md-3 text-center text-md-end mt-4 mt-md-0">
+                                        <button class="btn btn-glass-premium rounded-pill px-4 py-2 fw-bold" onclick="window.location.reload();">
+                                            <i class='bx bx-scan'></i> Scan Insights
+                                        </button>
+                                        <div class="mt-2 text-white-50 smaller" id="latency-text">Latency: 14ms</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <h6 class="fw-bold text-dark mb-3">Core Intelligence Modules</h6>
+                        <div class="row g-3">
+                            <div class="col-md-4" th:each="tool : ${features}">
+                                <div class="module-card-premium border bg-white shadow-sm rounded-4 p-4" 
+                                     style="cursor: pointer;"
+                                     th:data-url="@{'/products/' + ${#strings.toLowerCase(#strings.replace(tool.title, ' ', '-'))}}"
+                                     onclick="window.location.href = this.getAttribute('data-url')">
+                                    <div class="d-flex justify-content-between mb-3">
+                                        <div class="icon-box-modern shadow-sm"><i th:class="'bx ' + ${tool.icon}"></i></div>
+                                        <span class="trend-indicator text-success">+12.5%</span>
+                                    </div>
+                                    <h6 class="fw-bold text-dark" th:text="${tool.title}">Title</h6>
+                                    <p class="text-muted smaller" th:text="${tool.description}">Description</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="table-card-premium border bg-white rounded-4 shadow-sm overflow-hidden">
+                            <div class="p-4 border-bottom d-flex justify-content-between align-items-center">
+                                <h6 class="fw-bold mb-0">Intelligence Ledger</h6>
+                                <button class="btn btn-link text-decoration-none small">Export CSV</button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="bg-light">
+                                        <tr><th class="ps-4 small text-muted">ENTITY</th><th>COMPANY</th><th>PROBABILITY</th><th class="text-end">RISK</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="client : ${clients}">
+                                            <td class="ps-4">
+                                                <div class="fw-bold" th:text="${client.fullName}">Name</div>
+                                            </td>
+                                            <td class="text-muted" th:text="${client.company}">Company</td>
+                                            <td>
+                                                <div class="progress rounded-pill" style="height: 6px; width: 100px;">
+                                                    <div class="progress-bar bg-primary" th:style="'width:' + (${client.status} == 'Active' ? '85%' : '40%')"></div>
+                                                </div>
+                                            </td>
+                                            <td class="pe-4 text-end fw-bold" th:text="${client.status}">Status</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3">
+                <div class="sidebar-card-premium border bg-white rounded-4 p-4 shadow-sm">
+                    <h6 class="fw-bold mb-4">Signal Health</h6>
+                    <div class="health-gauge text-center mb-4">
+                        <div class="gauge-circle mx-auto d-flex flex-column align-items-center justify-content-center" 
+                             style="width: 120px; height: 120px; border-radius: 50%; border: 8px solid #3b82f6; margin-bottom: 10px;">
+                            <h2 class="fw-bold mb-0" id="health-score">94</h2>
+                            <small class="text-muted">SCORE</small>
+                        </div>
+                    </div>
+                    <div class="progress rounded-pill mb-4" style="height: 6px;">
+                        <div class="progress-bar bg-success" id="system-load-bar" style="width: 24%"></div>
+                    </div>
+                    <button class="btn btn-primary w-100 rounded-pill">Deep Dive Report</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simulation Script
+        setInterval(() => {
+            document.getElementById('latency-text').innerText = `Latency: ${Math.floor(Math.random() * 10 + 10)}ms`;
+            document.getElementById('health-score').innerText = Math.floor(Math.random() * 5 + 92);
+        }, 3000);
+    </script>
+</section>
+</html>
